@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EtudiaNet</title>
+<meta name="description" content="A notice board where students ask for help and offer it.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>EtudiaNet</h1>
+  <p>Ask for help with a course, or offer some.</p>
+  <button id="new" class="main">Pin a note</button>
+</header>
+<main>
+  <div class="tools">
+    <div id="kinds" class="kinds" role="group" aria-label="Kind of note"></div>
+    <label>Search <input id="search" type="search" placeholder="Course or word"></label>
+  </div>
+  <p id="count" role="status"></p>
+  <ul id="board"></ul>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form id="form">
+    <h2 id="dialog-title">Pin a note</h2>
+    <fieldset>
+      <legend>I want to</legend>
+      <label><input type="radio" name="kind" value="ask" checked> Ask for help</label>
+      <label><input type="radio" name="kind" value="offer"> Offer help</label>
+      <label><input type="radio" name="kind" value="group"> Start a study group</label>
+    </fieldset>
+    <label>Course <input name="course" required maxlength="40" placeholder="Algorithms"></label>
+    <label>Note <textarea name="text" required maxlength="180" rows="4" placeholder="What do you need, or what can you help with?"></textarea></label>
+    <label>Your first name <input name="who" required maxlength="24"></label>
+    <div class="row"><button type="button" id="cancel">Cancel</button><button class="main">Pin it</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
